@@ -262,21 +262,35 @@
   }
 
   /* ---------- 담당자 배지 ---------- */
-  .assignee-btn{
+  .task-date-btn{
     border:1px solid var(--line);
     background:var(--card);
     color:var(--ink-faint);
     font-size:10.5px;
-    font-family:'Noto Sans KR', sans-serif;
+    font-family:'IBM Plex Mono', monospace;
     border-radius:999px;
     padding:3px 8px;
     cursor:pointer;
     white-space:nowrap;
     flex-shrink:0;
+    margin-left:auto;
   }
-  .assignee-btn[data-assignee="gyuri"]{background:var(--red); color:#fff; border-color:transparent;}
-  .assignee-btn[data-assignee="groom"]{background:var(--celadon); color:#fff; border-color:transparent;}
-  .assignee-btn[data-assignee="both"]{background:var(--gold); color:#fff; border-color:transparent;}
+  .task-date-btn.has-date{
+    background:var(--paper-deep);
+    color:var(--celadon-deep);
+    border-color:transparent;
+  }
+  .task-date-input{
+    border:none;
+    background:var(--paper-deep);
+    border-radius:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink);
+    padding:3px 5px;
+    outline:none;
+    flex-shrink:0;
+  }
 
   /* ---------- ledger (가계부) ---------- */
   .ledger-cat{
@@ -524,6 +538,131 @@
     margin-left:6px;
   }
 
+  /* ---------- 단계 날짜 직접 수정 ---------- */
+  .stage-date-input{
+    border:none;
+    background:var(--paper-deep);
+    border-radius:6px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink);
+    padding:2px 4px;
+    outline:none;
+  }
+  .date-reset-btn{
+    border:none;
+    background:none;
+    color:var(--ink-faint);
+    font-size:11px;
+    cursor:pointer;
+    margin-left:4px;
+    padding:0;
+  }
+
+  /* ---------- 캘린더 ---------- */
+  .cal-nav{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    margin:20px 0 14px;
+  }
+  .cal-nav button{
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--ink);
+    width:32px;height:32px;
+    border-radius:50%;
+    font-size:16px;
+    cursor:pointer;
+  }
+  .cal-nav span{
+    font-family:'Do Hyeon', 'Noto Sans KR', sans-serif;
+    font-size:17px;
+    color:var(--ink);
+    min-width:110px;
+    text-align:center;
+  }
+  .cal-weekdays{
+    display:grid;
+    grid-template-columns:repeat(7, 1fr);
+    text-align:center;
+    font-size:11px;
+    color:var(--ink-faint);
+    margin-bottom:6px;
+  }
+  .cal-grid{
+    display:grid;
+    grid-template-columns:repeat(7, 1fr);
+    gap:4px;
+  }
+  .cal-cell{
+    aspect-ratio:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px;
+    font-size:12.5px;
+    color:var(--ink);
+    cursor:pointer;
+    background:var(--card);
+    border:1px solid transparent;
+    position:relative;
+    gap:2px;
+  }
+  .cal-cell.empty{visibility:hidden; cursor:default;}
+  .cal-cell.today{border-color:var(--ink);}
+  .cal-cell.selected{background:var(--paper-deep); border-color:var(--celadon-deep);}
+  .cal-cell-dots{display:flex; gap:2px;}
+  .cal-dot{
+    width:5px;height:5px;
+    border-radius:50%;
+    display:inline-block;
+  }
+  .cal-dot-stage{background:var(--red);}
+  .cal-dot-expense{background:var(--celadon-deep);}
+  .cal-legend{
+    display:flex;
+    gap:16px;
+    justify-content:center;
+    margin:14px 0;
+    font-size:11px;
+    color:var(--ink-soft);
+  }
+  .cal-legend span{display:flex; align-items:center; gap:5px;}
+  .cal-day-detail{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:14px 16px;
+    min-height:40px;
+  }
+  .cal-day-detail-title{
+    font-family:'Do Hyeon', 'Noto Sans KR', sans-serif;
+    font-size:15px;
+    margin-bottom:8px;
+  }
+  .cal-day-detail-empty{
+    font-size:12px;
+    color:var(--ink-faint);
+  }
+  .cal-day-item{
+    font-size:13px;
+    color:var(--ink);
+    padding:5px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .cal-day-item:last-child{border-bottom:none;}
+  .cal-day-item .tag{
+    font-size:9.5px;
+    background:var(--paper-deep);
+    color:var(--ink-soft);
+    border-radius:6px;
+    padding:1px 6px;
+    margin-right:6px;
+  }
+
   /* ---------- timeline ---------- */
   .timeline{
     position:relative;
@@ -622,7 +761,6 @@
     justify-content:center;
     cursor:pointer;
     flex-shrink:0;
-    margin-left:auto;
     transition:background .2s ease, color .2s ease;
   }
   .task-memo-btn.has-memo{
@@ -813,6 +951,7 @@
   <div class="tabs">
     <button type="button" class="tab-btn active" data-tab="checklist">✅ 체크리스트</button>
     <button type="button" class="tab-btn" data-tab="ledger">💰 가계부</button>
+    <button type="button" class="tab-btn" data-tab="calendar">📅 캘린더</button>
   </div>
 
   <div class="tab-panel active" id="tabChecklist">
@@ -822,13 +961,6 @@
         <span id="progressText">0 / 57</span>
       </div>
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-    </div>
-
-    <div class="subtabs" id="assigneeFilter">
-      <button type="button" class="subtab-btn active" data-filter="all">전체</button>
-      <button type="button" class="subtab-btn" data-filter="gyuri">규리</button>
-      <button type="button" class="subtab-btn" data-filter="groom">정규</button>
-      <button type="button" class="subtab-btn" data-filter="both">공동</button>
     </div>
 
     <div class="timeline" id="timeline">
@@ -860,6 +992,23 @@
     </div>
   </div>
 
+  <div class="tab-panel" id="tabCalendar">
+    <div class="cal-nav">
+      <button type="button" id="calPrev">‹</button>
+      <span id="calMonthLabel">-</span>
+      <button type="button" id="calNext">›</button>
+    </div>
+    <div class="cal-weekdays">
+      <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="cal-legend">
+      <span><i class="cal-dot cal-dot-stage"></i>일정</span>
+      <span><i class="cal-dot cal-dot-expense"></i>지출 기록</span>
+    </div>
+    <div class="cal-day-detail" id="calDayDetail"></div>
+  </div>
+
   <div class="foot">
     <div class="knot">♡</div>
     <p>우리 둘의 결혼 준비 로드맵</p>
@@ -868,13 +1017,14 @@
 
 <script>
 const tabButtons = document.querySelectorAll('.tab-btn');
-const tabPanels = { checklist: document.getElementById('tabChecklist'), ledger: document.getElementById('tabLedger') };
+const tabPanels = { checklist: document.getElementById('tabChecklist'), ledger: document.getElementById('tabLedger'), calendar: document.getElementById('tabCalendar') };
 tabButtons.forEach(btn => {
   btn.addEventListener('click', () => {
     tabButtons.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     Object.values(tabPanels).forEach(p => p.classList.remove('active'));
     tabPanels[btn.dataset.tab].classList.add('active');
+    if(btn.dataset.tab === 'calendar' && typeof renderCalendar === 'function') renderCalendar();
   });
 });
 
@@ -973,7 +1123,6 @@ const dateHint = document.getElementById('dateHint');
 
 let checkedState = {};
 let taskMemos = {};
-let taskAssignees = {};
 let weddingDate = null;
 let totalTasks = 0;
 STAGES.forEach(s => totalTasks += s.tasks.length);
@@ -982,11 +1131,8 @@ const openStages = new Set([0]);     // 펼쳐진 단계(아코디언) 기억
 const openTaskMemos = new Set();     // 메모 패널이 열린 항목(taskId) 기억
 const openExpensePrompts = new Set(); // 체크 직후 지출기록 제안이 열린 항목(taskId)
 const memoSaveTimers = {};
-let currentAssigneeFilter = 'all';
 
 const ASSIGNEE_LABELS = { gyuri:'규리', groom:'정규', both:'공동' };
-const ASSIGNEE_CYCLE = ['both', 'gyuri', 'groom'];
-const DEFAULT_ASSIGNEE = 'both';
 
 function taskId(si, ti){ return 's'+si+'t'+ti; }
 
@@ -1012,8 +1158,8 @@ const stateRef = db.ref('wedding/checklistState');
 const dateRef = db.ref('wedding/weddingDate');
 const memosRef = db.ref('wedding/taskMemos');
 const budgetRef = db.ref('wedding/budget');
-const assigneesRef = db.ref('wedding/taskAssignees');
 const categoriesRef = db.ref('wedding/budgetCategories');
+const stageDateOverridesRef = db.ref('wedding/stageDateOverrides');
 
 function saveState(){
   stateRef.set(checkedState).catch(err => console.error('저장 실패:', err));
@@ -1027,8 +1173,14 @@ function saveMemo(id, text){
   memosRef.child(id).set(text || null).catch(err => console.error('메모 저장 실패:', err));
 }
 
-function saveAssignee(id, assignee){
-  assigneesRef.child(id).set(assignee || null).catch(err => console.error('담당자 저장 실패:', err));
+let stageDateOverrides = {};
+let taskDates = {};
+const taskDatesRef = db.ref('wedding/taskDates');
+function saveTaskDate(id, dateStr){
+  taskDatesRef.child(id).set(dateStr || null).catch(err => console.error('날짜 저장 실패:', err));
+}
+function saveStageDateOverride(si, dateStr){
+  stageDateOverridesRef.child(String(si)).set(dateStr || null).catch(err => console.error('날짜 저장 실패:', err));
 }
 
 /* ---------- 가계부 (예산 + 지출 내역) ---------- */
@@ -1322,7 +1474,10 @@ function formatDate(d){
   return d.getFullYear()+'년 '+months[d.getMonth()]+' '+d.getDate()+'일';
 }
 
-function stageDate(stage){
+function stageDate(stage, si){
+  if(stageDateOverrides[si]){
+    return new Date(stageDateOverrides[si]+'T00:00:00');
+  }
   if(!weddingDate) return null;
   const wd = new Date(weddingDate+'T00:00:00');
   wd.setDate(wd.getDate() - stage.offsetDays);
@@ -1357,7 +1512,7 @@ function renderTimeline(){
     dot.className = 'stage-dot' + (isDone ? ' done' : isPartial ? ' partial' : '');
     stageEl.appendChild(dot);
 
-    const sd = stageDate(stage);
+    const sd = stageDate(stage, si);
     const dateText = sd ? formatDate(sd) : '본식 날짜를 입력해주세요';
 
     const head = document.createElement('div');
@@ -1374,6 +1529,7 @@ function renderTimeline(){
       if(openStages.has(si)) openStages.delete(si); else openStages.add(si);
       stageEl.classList.toggle('open');
     });
+
     stageEl.appendChild(head);
 
     const list = document.createElement('div');
@@ -1389,7 +1545,8 @@ function renderTimeline(){
     stage.tasks.forEach((taskText, ti) => {
       const id = taskId(si, ti);
       const hasMemo = !!(taskMemos[id] && taskMemos[id].trim());
-      const assignee = taskAssignees[id] || DEFAULT_ASSIGNEE;
+      const taskDate = taskDates[id] || null;
+      const taskDateLabel = taskDate ? (Number(taskDate.slice(5,7))+'/'+Number(taskDate.slice(8,10))) : '📅';
 
       const wrap = document.createElement('div');
       wrap.className = 'task-wrap' + (openTaskMemos.has(id) ? ' memo-open' : '');
@@ -1399,7 +1556,7 @@ function renderTimeline(){
       row.innerHTML =
         '<input type="checkbox" id="'+id+'" '+(checkedState[id] ? 'checked' : '')+'>'+
         '<label for="'+id+'">'+taskText+'</label>'+
-        '<button type="button" class="assignee-btn" data-id="'+id+'" data-assignee="'+assignee+'">'+ASSIGNEE_LABELS[assignee]+'</button>'+
+        '<button type="button" class="task-date-btn'+(taskDate?' has-date':'')+'" title="날짜 지정">'+taskDateLabel+'</button>'+
         '<button type="button" class="task-memo-btn'+(hasMemo?' has-memo':'')+'" title="메모">✎</button>';
 
       const cb = row.querySelector('input');
@@ -1419,17 +1576,20 @@ function renderTimeline(){
         }
       });
 
-      row.querySelector('.assignee-btn').addEventListener('click', (e) => {
+      row.querySelector('.task-date-btn').addEventListener('click', (e) => {
         e.stopPropagation();
-        const cur = taskAssignees[id] || DEFAULT_ASSIGNEE;
-        const idx = ASSIGNEE_CYCLE.indexOf(cur);
-        const next = ASSIGNEE_CYCLE[(idx + 1) % ASSIGNEE_CYCLE.length];
-        taskAssignees[id] = next;
-        const btn = row.querySelector('.assignee-btn');
-        btn.dataset.assignee = next;
-        btn.textContent = ASSIGNEE_LABELS[next];
-        saveAssignee(id, next);
-        applyAssigneeFilter();
+        const dateBtn = row.querySelector('.task-date-btn');
+        const input = document.createElement('input');
+        input.type = 'date';
+        input.className = 'task-date-input';
+        input.value = taskDate || '';
+        dateBtn.replaceWith(input);
+        input.focus();
+        input.addEventListener('click', (ev) => ev.stopPropagation());
+        input.addEventListener('change', () => {
+          saveTaskDate(id, input.value);
+        });
+        input.addEventListener('blur', () => renderTimeline());
       });
 
       row.querySelector('.task-memo-btn').addEventListener('click', (e) => {
@@ -1468,7 +1628,6 @@ function renderTimeline(){
     stageEl.appendChild(list);
     timelineEl.appendChild(stageEl);
   });
-  applyAssigneeFilter();
 }
 
 function buildExpensePrompt(id, taskText){
@@ -1494,7 +1653,7 @@ function buildExpensePrompt(id, taskText){
     const cat = prompt.querySelector('.prompt-cat').value;
     const amount = prompt.querySelector('.prompt-amount').value;
     if(!amount){ prompt.querySelector('.prompt-amount').focus(); return; }
-    addExpense(cat, taskText, amount, taskAssignees[id] || null, null);
+    addExpense(cat, taskText, amount, null, null);
     closePrompt();
   });
   prompt.querySelector('.expense-prompt-skip').addEventListener('click', closePrompt);
@@ -1507,24 +1666,6 @@ function showExpensePrompt(){
   timelineEl.querySelectorAll('.stage').forEach(n => n.remove());
   renderTimeline();
 }
-
-function applyAssigneeFilter(){
-  document.querySelectorAll('.task-wrap').forEach(wrap => {
-    const btn = wrap.querySelector('.assignee-btn');
-    const a = btn ? (btn.dataset.assignee || null) : null;
-    const show = currentAssigneeFilter === 'all' || a === currentAssigneeFilter;
-    wrap.style.display = show ? '' : 'none';
-  });
-}
-
-document.querySelectorAll('#assigneeFilter .subtab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('#assigneeFilter .subtab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentAssigneeFilter = btn.dataset.filter;
-    applyAssigneeFilter();
-  });
-});
 
 function renderProgress(){
   const doneTotal = Object.values(checkedState).filter(Boolean).length;
@@ -1551,6 +1692,7 @@ dateRef.on('value', snapshot => {
   if(weddingDate) weddingDateInput.value = weddingDate;
   dateHint.style.display = weddingDate ? 'none' : 'block';
   renderDday();
+  if(document.getElementById('tabCalendar').classList.contains('active')) renderCalendar();
 });
 
 memosRef.on('value', snapshot => {
@@ -1567,15 +1709,16 @@ memosRef.on('value', snapshot => {
   });
 });
 
-assigneesRef.on('value', snapshot => {
-  taskAssignees = snapshot.val() || {};
-  document.querySelectorAll('.assignee-btn').forEach(btn => {
-    const id = btn.dataset.id;
-    const a = taskAssignees[id] || DEFAULT_ASSIGNEE;
-    btn.dataset.assignee = a;
-    btn.textContent = ASSIGNEE_LABELS[a];
-  });
-  applyAssigneeFilter();
+stageDateOverridesRef.on('value', snapshot => {
+  stageDateOverrides = snapshot.val() || {};
+  renderTimeline();
+  if(document.getElementById('tabCalendar').classList.contains('active')) renderCalendar();
+});
+
+taskDatesRef.on('value', snapshot => {
+  taskDates = snapshot.val() || {};
+  renderTimeline();
+  if(document.getElementById('tabCalendar').classList.contains('active')) renderCalendar();
 });
 
 let categoriesLoaded = false;
@@ -1606,6 +1749,117 @@ budgetRef.on('value', snapshot => {
     };
   });
   renderLedger();
+  if(document.getElementById('tabCalendar').classList.contains('active')) renderCalendar();
+});
+
+/* ---------- 캘린더 ---------- */
+let calViewDate = new Date();
+let calSelectedDate = null;
+const calGridEl = document.getElementById('calGrid');
+const calMonthLabel = document.getElementById('calMonthLabel');
+const calDayDetailEl = document.getElementById('calDayDetail');
+
+function pad2(n){ return String(n).padStart(2,'0'); }
+
+function buildCalEvents(){
+  const events = {}; // dateStr -> {stages:[], expenses:[]}
+  STAGES.forEach((stage, si) => {
+    const sd = stageDate(stage, si);
+    if(!sd) return;
+    const key = sd.getFullYear()+'-'+pad2(sd.getMonth()+1)+'-'+pad2(sd.getDate());
+    if(!events[key]) events[key] = {stages:[], expenses:[]};
+    events[key].stages.push(stage.name + ' (단계)');
+
+    stage.tasks.forEach((taskText, ti) => {
+      const id = taskId(si, ti);
+      const td = taskDates[id];
+      if(!td) return;
+      if(!events[td]) events[td] = {stages:[], expenses:[]};
+      events[td].stages.push(taskText);
+    });
+  });
+  BUDGET_CATEGORIES.forEach(({key:catKey, name:catName}) => {
+    ensureBudgetEntry(catKey);
+    Object.values(budgetData[catKey].expenses || {}).forEach(exp => {
+      if(!exp.date) return;
+      if(!events[exp.date]) events[exp.date] = {stages:[], expenses:[]};
+      events[exp.date].expenses.push({item:exp.item, amount:exp.amount, cat:catName});
+    });
+  });
+  return events;
+}
+
+function renderCalendar(){
+  const year = calViewDate.getFullYear();
+  const month = calViewDate.getMonth();
+  calMonthLabel.textContent = year+'년 '+(month+1)+'월';
+
+  const events = buildCalEvents();
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month+1, 0).getDate();
+  const todayStr = new Date();
+  const todayKey = todayStr.getFullYear()+'-'+pad2(todayStr.getMonth()+1)+'-'+pad2(todayStr.getDate());
+
+  calGridEl.innerHTML = '';
+  for(let i=0; i<firstDay; i++){
+    const empty = document.createElement('div');
+    empty.className = 'cal-cell empty';
+    calGridEl.appendChild(empty);
+  }
+  for(let d=1; d<=daysInMonth; d++){
+    const key = year+'-'+pad2(month+1)+'-'+pad2(d);
+    const ev = events[key];
+    const cell = document.createElement('div');
+    cell.className = 'cal-cell'
+      + (key === todayKey ? ' today' : '')
+      + (key === calSelectedDate ? ' selected' : '');
+    let dotsHTML = '';
+    if(ev){
+      dotsHTML = '<span class="cal-cell-dots">'+
+        (ev.stages.length ? '<i class="cal-dot cal-dot-stage"></i>' : '')+
+        (ev.expenses.length ? '<i class="cal-dot cal-dot-expense"></i>' : '')+
+      '</span>';
+    }
+    cell.innerHTML = '<span>'+d+'</span>'+dotsHTML;
+    cell.addEventListener('click', () => {
+      calSelectedDate = key;
+      renderCalendar();
+      renderCalDayDetail(key, events[key]);
+    });
+    calGridEl.appendChild(cell);
+  }
+
+  if(calSelectedDate){
+    renderCalDayDetail(calSelectedDate, events[calSelectedDate]);
+  } else {
+    calDayDetailEl.innerHTML = '<div class="cal-day-detail-empty">날짜를 눌러보면 그날 일정과 지출이 보여요</div>';
+  }
+}
+
+function renderCalDayDetail(dateKey, ev){
+  const parts = dateKey.split('-');
+  const label = parts[1]+'월 '+parts[2]+'일';
+  if(!ev || (ev.stages.length===0 && ev.expenses.length===0)){
+    calDayDetailEl.innerHTML = '<div class="cal-day-detail-title">'+label+'</div><div class="cal-day-detail-empty">이 날은 등록된 일정/지출이 없어요</div>';
+    return;
+  }
+  let html = '<div class="cal-day-detail-title">'+label+'</div>';
+  ev.stages.forEach(name => {
+    html += '<div class="cal-day-item"><span class="tag">일정</span>'+name+'</div>';
+  });
+  ev.expenses.forEach(exp => {
+    html += '<div class="cal-day-item"><span class="tag">'+exp.cat+'</span>'+exp.item+' · '+formatWon(exp.amount)+'</div>';
+  });
+  calDayDetailEl.innerHTML = html;
+}
+
+document.getElementById('calPrev').addEventListener('click', () => {
+  calViewDate.setMonth(calViewDate.getMonth() - 1);
+  renderCalendar();
+});
+document.getElementById('calNext').addEventListener('click', () => {
+  calViewDate.setMonth(calViewDate.getMonth() + 1);
+  renderCalendar();
 });
 
 setInterval(renderDday, 60 * 1000);
