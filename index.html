@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우리의 결혼 준비</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-database-compat.js"></script>
+<style>
+  :root{
+    --paper:#FFFFFF;
+    --paper-deep:#FCEEF3;
+    --card:#FFFFFF;
+    --ink:#4A4550;
+    --ink-soft:#9C94A3;
+    --ink-faint:#D3CCD6;
+    --red:#F0A8C4;
+    --red-deep:#E07EA6;
+    --celadon:#A9D8EA;
+    --celadon-deep:#6FB8D4;
+    --line:#F0E9EE;
+    --gold:#E0A8C0;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at top left, rgba(240,168,196,0.10), transparent 55%),
+      radial-gradient(ellipse at bottom right, rgba(169,216,234,0.14), transparent 55%);
+    color:var(--ink);
+    font-family:'Noto Sans KR', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:80px;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 20px;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:48px 20px 30px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+  }
+  .title{
+    font-family:'Gowun Batang', serif;
+    font-size:30px;
+    margin:10px 0 20px;
+    line-height:1.4;
+    color:var(--ink);
+  }
+
+  .date-set{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:8px 16px 8px 18px;
+    margin-bottom:26px;
+  }
+  .date-set label{
+    font-size:12px;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .date-set input[type=date]{
+    border:none;
+    background:transparent;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--ink);
+    padding:4px 2px;
+    cursor:pointer;
+  }
+  .date-set input[type=date]:focus{outline:none;}
+  .date-hint{
+    font-size:11px;
+    color:var(--ink-faint);
+    margin:-14px 0 22px;
+  }
+
+  .stamp{
+    width:150px;height:150px;
+    margin:0 auto 20px;
+    border-radius:50%;
+    background:linear-gradient(150deg, var(--red) 0%, var(--celadon) 100%);
+    color:#FFFFFF;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.55), inset 0 0 0 7px rgba(255,255,255,0.22);
+    transform:rotate(-3deg);
+  }
+  .stamp::before{
+    content:'';
+    position:absolute;
+    inset:10px;
+    border-radius:50%;
+    border:1px dashed rgba(255,255,255,0.6);
+  }
+  .stamp .dday-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    opacity:0.85;
+  }
+  .stamp .dday-num{
+    font-family:'Gowun Batang', serif;
+    font-size:38px;
+    line-height:1.1;
+    margin-top:2px;
+  }
+  .dates-row{
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    flex-wrap:wrap;
+  }
+  .dates-row b{
+    display:block;
+    font-family:'Noto Sans KR', sans-serif;
+    font-size:13px;
+    font-weight:500;
+    color:var(--ink);
+    margin-top:2px;
+  }
+
+  /* ---------- progress ---------- */
+  .progress-card{
+    margin:28px 0 8px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 20px;
+  }
+  .progress-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:10px;
+  }
+  .progress-top span:first-child{font-size:13px;color:var(--ink-soft);}
+  .progress-top span:last-child{font-family:'IBM Plex Mono', monospace;font-size:13px;color:var(--ink);}
+  .progress-track{
+    height:8px;
+    border-radius:6px;
+    background:var(--paper-deep);
+    overflow:hidden;
+    position:relative;
+  }
+  .progress-fill{
+    height:100%;
+    border-radius:6px;
+    background:linear-gradient(90deg, var(--celadon), var(--red));
+    width:0%;
+    transition:width .5s ease;
+  }
+
+  /* ---------- timeline ---------- */
+  .timeline{
+    position:relative;
+    margin-top:36px;
+    padding-left:34px;
+  }
+  .thread{
+    position:absolute;
+    left:14px;
+    top:8px;
+    bottom:8px;
+    width:2px;
+    background:repeating-linear-gradient(
+      to bottom,
+      var(--line) 0 6px,
+      transparent 6px 11px
+    );
+  }
+  .stage{
+    position:relative;
+    margin-bottom:14px;
+  }
+  .stage-dot{
+    position:absolute;
+    left:-34px;
+    top:20px;
+    width:15px;height:15px;
+    border-radius:50%;
+    background:var(--card);
+    border:2px solid var(--ink-faint);
+    transition:all .3s ease;
+    z-index:2;
+  }
+  .stage-dot.done{
+    border-color:var(--celadon);
+    background:var(--celadon);
+  }
+  .stage-dot.partial{
+    border-color:var(--red);
+  }
+  .stage-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 16px;
+    cursor:pointer;
+    user-select:none;
+  }
+  .stage-head:active{transform:scale(0.995);}
+  .stage-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-faint);
+    min-width:20px;
+  }
+  .stage-meta{flex:1;min-width:0;}
+  .stage-name{
+    font-family:'Gowun Batang', serif;
+    font-size:17px;
+    color:var(--ink);
+  }
+  .stage-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  .stage-date.placeholder{color:var(--ink-faint);}
+  .stage-count{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .chev{
+    font-size:12px;
+    color:var(--ink-faint);
+    transition:transform .25s ease;
+  }
+  .stage.open .chev{transform:rotate(90deg);}
+
+  .task-list{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .3s ease;
+    padding-left:6px;
+  }
+  .stage.open .task-list{max-height:1200px;}
+  .task{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:11px 10px 11px 12px;
+    border-bottom:1px solid var(--line);
+  }
+  .task:last-child{border-bottom:none;}
+  .task input[type=checkbox]{
+    appearance:none;
+    -webkit-appearance:none;
+    width:18px;height:18px;
+    border:1.5px solid var(--ink-faint);
+    border-radius:5px;
+    margin-top:2px;
+    flex-shrink:0;
+    cursor:pointer;
+    position:relative;
+    background:var(--card);
+  }
+  .task input[type=checkbox]:checked{
+    background:var(--celadon);
+    border-color:var(--celadon);
+  }
+  .task input[type=checkbox]:checked::after{
+    content:'';
+    position:absolute;
+    left:5px;top:1px;
+    width:5px;height:9px;
+    border:solid #fff;
+    border-width:0 2px 2px 0;
+    transform:rotate(40deg);
+  }
+  .task label{
+    font-size:14px;
+    line-height:1.5;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .task.checked label{
+    color:var(--ink-faint);
+    text-decoration:line-through;
+  }
+  .stage-note{
+    font-size:12px;
+    color:var(--ink-soft);
+    padding:8px 12px 4px;
+    line-height:1.6;
+  }
+
+  .foot{
+    text-align:center;
+    margin-top:40px;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+  }
+  .foot .knot{
+    font-size:20px;
+    color:var(--red);
+  }
+  .foot p{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-faint);
+    margin-top:8px;
+  }
+
+  @media (max-width:420px){
+    .title{font-size:24px;}
+    .stamp{width:130px;height:130px;}
+    .stamp .dday-num{font-size:32px;}
+    .dates-row{gap:18px;}
+  }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="eyebrow">Since 2026.08.23</div>
+  <div class="title">우리의 결혼 준비</div>
+
+  <div class="date-set">
+    <label for="weddingDateInput">본식 예정일</label>
+    <input type="date" id="weddingDateInput">
+  </div>
+  <div class="date-hint" id="dateHint">날짜를 입력하면 전체 일정이 자동으로 계산돼요</div>
+
+  <div class="stamp">
+    <div class="dday-label">D-DAY</div>
+    <div class="dday-num" id="ddayNum">D-?</div>
+  </div>
+  <div class="dates-row">
+    <div>프러포즈<b>2026.08.23</b></div>
+    <div>본식<b id="weddingDateLabel">미정</b></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="progress-card">
+    <div class="progress-top">
+      <span>전체 진행률</span>
+      <span id="progressText">0 / 57</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="timeline" id="timeline">
+    <div class="thread"></div>
+  </div>
+
+  <div class="foot">
+    <div class="knot">♡</div>
+    <p>우리 둘의 결혼 준비 로드맵</p>
+  </div>
+</div>
+
+<script>
+/* offsetDays = 본식 며칠 전인지. 본식 날짜가 정해지면 이 간격을 기준으로
+   모든 단계 날짜가 자동으로 계산됩니다. */
+const STAGES = [
+  {name:"상견례", offsetDays:385, note:"양가 부모님 첫인사. 예식 시기·예산 방향을 미리 들어두면 이후가 수월해요.", tasks:[
+    "양가 상견례"
+  ]},
+  {name:"~1년 전", offsetDays:365, tasks:[
+    "총예산 세우기 (집/혼수/예식 3분할)",
+    "웨딩홀 투어 및 계약",
+    "플래너 투어 및 계약",
+    "웨딩밴드 계약",
+    "신랑 예복 투어 및 계약"
+  ]},
+  {name:"10개월 전", offsetDays:304, tasks:[
+    "드레스 투어",
+    "드레스샵 계약",
+    "스튜디오 계약",
+    "메이크업 계약",
+    "본식스냅 계약"
+  ]},
+  {name:"9개월 전", offsetDays:273, tasks:[
+    "신혼집 확정 + 대형 가전 견적",
+    "헤어 변형 업체 예약"
+  ]},
+  {name:"8개월 전", offsetDays:242, tasks:[
+    "본식 DVD 계약",
+    "아이폰스냅 계약",
+    "헤어변형 계약",
+    "촬영 드레스 셀렉",
+    "신랑 예복 가봉"
+  ]},
+  {name:"6개월 전", offsetDays:183, tasks:[
+    "스튜디오 촬영 (웨딩 촬영)",
+    "스튜디오 사진 셀렉",
+    "신혼여행 비행기 & 숙소 예약",
+    "신혼집 입장 (실측/인테리어 준비)",
+    "사회자 / 주례 / 축가자 사전 컨택"
+  ]},
+  {name:"4개월 전", offsetDays:122, tasks:[
+    "청첩장 샘플 주문",
+    "청첩장 계약",
+    "웨딩홀 시식",
+    "예단 예물 상의하기",
+    "혼주 한복 맞춤",
+    "혼주 양복 맞춤",
+    "형제 꾸밈비 주기",
+    "신혼집 계약"
+  ]},
+  {name:"3개월 전", offsetDays:92, tasks:[
+    "가전 & 가구 투어",
+    "하객 수 체크 & 하객 리스트 작성",
+    "모바일 청첩장 준비",
+    "청첩장 모임",
+    "버스대절 예약",
+    "예단 예물 교환",
+    "웨딩홀 플라워미팅",
+    "식순 준비"
+  ]},
+  {name:"2개월 전", offsetDays:61, tasks:[
+    "사회 및 주례 최종 섭외 확정",
+    "축사 및 축가 최종 섭외 확정",
+    "부케받을 친구 & 가방순이 섭외",
+    "본식 웨딩드레스 셀렉",
+    "신혼여행 예약 체크 및 계획 짜기",
+    "버스 대절 확정"
+  ]},
+  {name:"1개월 전", offsetDays:30, tasks:[
+    "신혼집 입주",
+    "가전 & 가구 받기",
+    "신혼집 전화, 인터넷 설치",
+    "신혼집 인테리어",
+    "예식장 세부사항 결정",
+    "식전 영상 제작",
+    "본식 음원 선정",
+    "부케 선택",
+    "포토테이블 사진 준비",
+    "본식 드레스 최종 가봉"
+  ]},
+  {name:"직전 (D-7)", offsetDays:7, tasks:[
+    "예식장 인원 최종 전달 및 최종 점검",
+    "당일 가방 싸기",
+    "결혼식 순서 및 당일 준비사항 점검 (헬퍼비 봉투 포함)"
+  ]}
+];
+
+const timelineEl = document.getElementById('timeline');
+const progressText = document.getElementById('progressText');
+const progressFill = document.getElementById('progressFill');
+const ddayNum = document.getElementById('ddayNum');
+const weddingDateInput = document.getElementById('weddingDateInput');
+const weddingDateLabel = document.getElementById('weddingDateLabel');
+const dateHint = document.getElementById('dateHint');
+
+let checkedState = {};
+let weddingDate = null;
+let totalTasks = 0;
+STAGES.forEach(s => totalTasks += s.tasks.length);
+
+function taskId(si, ti){ return 's'+si+'t'+ti; }
+
+/* ============================================================
+   🔥 Firebase 설정 — 본인의 Firebase 프로젝트 값으로 반드시 교체하세요.
+   Firebase 콘솔(console.firebase.google.com) > 프로젝트 설정 > 일반
+   > 내 앱 > SDK 설정 및 구성 에서 아래 값을 그대로 복사해서 붙여넣으면 됩니다.
+   Realtime Database도 미리 만들어두세요 (콘솔 > Build > Realtime Database > 데이터베이스 만들기).
+   ============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyA8pqUsvjzF1S1jnhdy464jFZ1sa6ieMCI",
+  authDomain: "wedding-roadmap-322be.firebaseapp.com",
+  databaseURL: "https://wedding-roadmap-322be-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "wedding-roadmap-322be",
+  storageBucket: "wedding-roadmap-322be.firebasestorage.app",
+  messagingSenderId: "1061607030923",
+  appId: "1:1061607030923:web:4427f78c896964f3dd548e"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const stateRef = db.ref('wedding/checklistState');
+const dateRef = db.ref('wedding/weddingDate');
+
+function saveState(){
+  stateRef.set(checkedState).catch(err => console.error('저장 실패:', err));
+}
+
+function saveWeddingDate(dateStr){
+  dateRef.set(dateStr || null).catch(err => console.error('저장 실패:', err));
+}
+
+function formatDate(d){
+  const months = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+  return d.getFullYear()+'년 '+months[d.getMonth()]+' '+d.getDate()+'일';
+}
+
+function stageDate(stage){
+  if(!weddingDate) return null;
+  const wd = new Date(weddingDate+'T00:00:00');
+  wd.setDate(wd.getDate() - stage.offsetDays);
+  return wd;
+}
+
+function renderDday(){
+  if(!weddingDate){
+    ddayNum.textContent = 'D-?';
+    weddingDateLabel.textContent = '미정';
+    return;
+  }
+  const wd = new Date(weddingDate+'T00:00:00');
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const diff = Math.round((wd - today) / 86400000);
+  ddayNum.textContent = diff >= 0 ? ('D-'+diff) : ('D+'+Math.abs(diff));
+  weddingDateLabel.textContent = wd.getFullYear()+'.'+String(wd.getMonth()+1).padStart(2,'0')+'.'+String(wd.getDate()).padStart(2,'0');
+}
+
+function renderTimeline(){
+  timelineEl.querySelectorAll('.stage').forEach(n => n.remove());
+  STAGES.forEach((stage, si) => {
+    const doneCount = stage.tasks.filter((t,ti) => checkedState[taskId(si,ti)]).length;
+    const isDone = doneCount === stage.tasks.length;
+    const isPartial = doneCount > 0 && !isDone;
+
+    const stageEl = document.createElement('div');
+    stageEl.className = 'stage';
+
+    const dot = document.createElement('div');
+    dot.className = 'stage-dot' + (isDone ? ' done' : isPartial ? ' partial' : '');
+    stageEl.appendChild(dot);
+
+    const sd = stageDate(stage);
+    const dateText = sd ? formatDate(sd) : '본식 날짜를 입력해주세요';
+
+    const head = document.createElement('div');
+    head.className = 'stage-head';
+    head.innerHTML =
+      '<span class="stage-num">'+String(si).padStart(2,'0')+'</span>'+
+      '<div class="stage-meta">'+
+        '<div class="stage-name">'+stage.name+'</div>'+
+        '<div class="stage-date'+(sd?'':' placeholder')+'">'+dateText+'</div>'+
+      '</div>'+
+      '<span class="stage-count">'+doneCount+'/'+stage.tasks.length+'</span>'+
+      '<span class="chev">▸</span>';
+    head.addEventListener('click', () => {
+      stageEl.classList.toggle('open');
+    });
+    stageEl.appendChild(head);
+
+    const list = document.createElement('div');
+    list.className = 'task-list';
+
+    if(stage.note){
+      const note = document.createElement('div');
+      note.className = 'stage-note';
+      note.textContent = stage.note;
+      list.appendChild(note);
+    }
+
+    stage.tasks.forEach((taskText, ti) => {
+      const id = taskId(si, ti);
+      const row = document.createElement('div');
+      row.className = 'task' + (checkedState[id] ? ' checked' : '');
+      row.innerHTML =
+        '<input type="checkbox" id="'+id+'" '+(checkedState[id] ? 'checked' : '')+'>'+
+        '<label for="'+id+'">'+taskText+'</label>';
+      const cb = row.querySelector('input');
+      cb.addEventListener('change', () => {
+        checkedState[id] = cb.checked;
+        row.classList.toggle('checked', cb.checked);
+        saveState();
+      });
+      list.appendChild(row);
+    });
+
+    stageEl.appendChild(list);
+    timelineEl.appendChild(stageEl);
+  });
+}
+
+function renderProgress(){
+  const doneTotal = Object.values(checkedState).filter(Boolean).length;
+  progressText.textContent = doneTotal + ' / ' + totalTasks;
+  progressFill.style.width = Math.round((doneTotal/totalTasks)*100) + '%';
+}
+
+weddingDateInput.addEventListener('change', () => {
+  weddingDate = weddingDateInput.value || null;
+  dateHint.style.display = weddingDate ? 'none' : 'block';
+  saveWeddingDate(weddingDate);
+});
+
+/* 실시간 동기화: 두 분 중 누구든 체크하면 DB가 바뀌고,
+   이 리스너가 즉시 반응해서 화면을 다시 그려줍니다. */
+stateRef.on('value', snapshot => {
+  checkedState = snapshot.val() || {};
+  renderTimeline();
+  renderProgress();
+});
+
+dateRef.on('value', snapshot => {
+  weddingDate = snapshot.val() || null;
+  if(weddingDate) weddingDateInput.value = weddingDate;
+  dateHint.style.display = weddingDate ? 'none' : 'block';
+  renderDday();
+});
+
+setInterval(renderDday, 60 * 1000);
+</script>
+</body>
+</html>
