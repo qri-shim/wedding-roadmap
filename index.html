@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>우리의 결혼 준비</title>
+<title>정규리의 결혼 준비</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-database-compat.js"></script>
 <style>
@@ -53,10 +53,11 @@
     text-transform:uppercase;
   }
   .title{
-    font-family:'Gowun Batang', serif;
-    font-size:30px;
-    margin:10px 0 20px;
-    line-height:1.4;
+    font-family:'Do Hyeon', 'Noto Sans KR', sans-serif;
+    font-size:32px;
+    letter-spacing:0.03em;
+    margin:12px 0 20px;
+    line-height:1.5;
     color:var(--ink);
   }
 
@@ -119,10 +120,11 @@
     opacity:0.85;
   }
   .stamp .dday-num{
-    font-family:'Gowun Batang', serif;
-    font-size:38px;
-    line-height:1.1;
-    margin-top:2px;
+    font-family:'Do Hyeon', 'Noto Sans KR', sans-serif;
+    font-size:36px;
+    letter-spacing:0.04em;
+    line-height:1.2;
+    margin-top:4px;
   }
   .dates-row{
     display:flex;
@@ -171,6 +173,355 @@
     background:linear-gradient(90deg, var(--celadon), var(--red));
     width:0%;
     transition:width .5s ease;
+  }
+
+  /* ---------- budget ---------- */
+  .budget-card{
+    margin:12px 0 8px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 20px;
+  }
+  .budget-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:10px;
+  }
+  .budget-top span:first-child{font-size:13px;color:var(--ink-soft);}
+  .budget-top span:last-child{font-family:'IBM Plex Mono', monospace;font-size:13px;color:var(--ink);}
+  .budget-track{
+    height:8px;
+    border-radius:6px;
+    background:var(--paper-deep);
+    overflow:hidden;
+    margin-bottom:6px;
+  }
+  .budget-fill{
+    height:100%;
+    border-radius:6px;
+    background:linear-gradient(90deg, var(--celadon), var(--pink, var(--red)));
+    width:0%;
+    transition:width .5s ease, background .3s ease;
+  }
+  .budget-fill.over{background:var(--red);}
+  .budget-overflow-note{
+    font-size:11px;
+    color:var(--red-deep);
+    margin-bottom:10px;
+    display:none;
+  }
+  .budget-overflow-note.show{display:block;}
+
+  /* ---------- tabs ---------- */
+  .tabs{
+    display:flex;
+    gap:8px;
+    margin:24px 0 18px;
+  }
+  .tab-btn{
+    flex:1;
+    padding:11px 8px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--ink-soft);
+    font-family:'Noto Sans KR', sans-serif;
+    font-size:13px;
+    font-weight:500;
+    text-align:center;
+    cursor:pointer;
+  }
+  .tab-btn.active{
+    background:linear-gradient(90deg, var(--celadon), var(--red));
+    color:#fff;
+    border-color:transparent;
+  }
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  .subtabs{
+    display:flex;
+    gap:6px;
+    margin-bottom:14px;
+  }
+  .subtab-btn{
+    padding:7px 14px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--ink-soft);
+    font-size:12px;
+    cursor:pointer;
+  }
+  .subtab-btn.active{
+    background:var(--ink);
+    color:#fff;
+    border-color:var(--ink);
+  }
+
+  /* ---------- 담당자 배지 ---------- */
+  .assignee-btn{
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--ink-faint);
+    font-size:10.5px;
+    font-family:'Noto Sans KR', sans-serif;
+    border-radius:999px;
+    padding:3px 8px;
+    cursor:pointer;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .assignee-btn[data-assignee="gyuri"]{background:var(--red); color:#fff; border-color:transparent;}
+  .assignee-btn[data-assignee="groom"]{background:var(--celadon); color:#fff; border-color:transparent;}
+  .assignee-btn[data-assignee="both"]{background:var(--gold); color:#fff; border-color:transparent;}
+
+  /* ---------- ledger (가계부) ---------- */
+  .ledger-cat{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px 18px;
+    margin-bottom:14px;
+  }
+  .ledger-cat-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:10px;
+  }
+  .ledger-cat-name{
+    font-family:'Do Hyeon', 'Noto Sans KR', sans-serif;
+    font-size:18px;
+    color:var(--ink);
+  }
+  .ledger-remain{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--celadon-deep);
+  }
+  .ledger-remain.over{color:var(--red-deep);}
+  .ledger-planned-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:var(--paper-deep);
+    border-radius:9px;
+    padding:8px 12px;
+    margin-bottom:12px;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .ledger-planned-row input{
+    flex:1;
+    min-width:0;
+    border:none;
+    background:transparent;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--ink);
+    outline:none;
+    text-align:right;
+  }
+  .ledger-planned-row input::-webkit-outer-spin-button,
+  .ledger-planned-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+
+  .expense-list{margin-bottom:4px;}
+  .expense-item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .expense-item:last-child{border-bottom:none;}
+  .expense-item .exp-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    color:var(--ink-faint);
+    white-space:nowrap;
+  }
+  .expense-item .exp-name{
+    flex:1;
+    min-width:0;
+    font-size:13px;
+    color:var(--ink);
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .expense-item .exp-amount{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .expense-item .exp-del{
+    border:none;
+    background:none;
+    color:var(--ink-faint);
+    font-size:15px;
+    line-height:1;
+    cursor:pointer;
+    padding:2px 4px;
+    flex-shrink:0;
+  }
+  .expense-empty{
+    font-size:12px;
+    color:var(--ink-faint);
+    padding:8px 0;
+  }
+  .expense-add{
+    display:flex;
+    gap:6px;
+    margin-top:10px;
+  }
+  .expense-add input{
+    border:none;
+    background:var(--paper-deep);
+    border-radius:8px;
+    padding:9px 10px;
+    font-size:12.5px;
+    color:var(--ink);
+    outline:none;
+    font-family:'Noto Sans KR', sans-serif;
+  }
+  .expense-add input[type=text]{flex:1.6; min-width:0;}
+  .expense-add input[type=number]{
+    flex:1;
+    min-width:0;
+    font-family:'IBM Plex Mono', monospace;
+    text-align:right;
+  }
+  .expense-add input[type=number]::-webkit-outer-spin-button,
+  .expense-add input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  .expense-add button{
+    border:none;
+    background:var(--celadon);
+    color:#fff;
+    border-radius:8px;
+    padding:9px 14px;
+    font-size:12.5px;
+    font-weight:500;
+    cursor:pointer;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .expense-add-row2{
+    display:flex;
+    gap:6px;
+    margin-top:6px;
+  }
+  .expense-add-row2 select,
+  .expense-add-row2 input{
+    border:none;
+    background:var(--paper-deep);
+    border-radius:8px;
+    padding:8px 10px;
+    font-size:12px;
+    color:var(--ink);
+    outline:none;
+    font-family:'Noto Sans KR', sans-serif;
+  }
+  .expense-add-row2 select{flex:0 0 auto;}
+  .expense-add-row2 input{flex:1; min-width:0;}
+  .exp-note{
+    font-size:10.5px;
+    color:var(--ink-faint);
+    margin-left:20.5px;
+    margin-top:-4px;
+    margin-bottom:6px;
+  }
+  .exp-payer-dot{
+    width:7px;height:7px;
+    border-radius:50%;
+    flex-shrink:0;
+  }
+  .exp-payer-dot[data-assignee="gyuri"]{background:var(--red);}
+  .exp-payer-dot[data-assignee="groom"]{background:var(--celadon);}
+  .exp-payer-dot[data-assignee="both"]{background:var(--gold);}
+  .exp-payer-dot[data-assignee=""]{background:var(--line);}
+
+  /* 월별 뷰 */
+  .month-group{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px 18px;
+    margin-bottom:14px;
+  }
+  .month-group-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:8px;
+  }
+  .month-group-name{
+    font-family:'Do Hyeon', 'Noto Sans KR', sans-serif;
+    font-size:16px;
+    color:var(--ink);
+  }
+  .month-group-total{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .month-exp-cat{
+    display:inline-block;
+    font-size:9.5px;
+    color:var(--ink-soft);
+    background:var(--paper-deep);
+    border-radius:6px;
+    padding:1px 6px;
+    margin-right:6px;
+  }
+
+  /* 카테고리 관리 */
+  .cat-manage-row{
+    display:flex;
+    gap:6px;
+    margin-top:6px;
+  }
+  .cat-manage-row input{
+    flex:1;
+    min-width:0;
+    border:1px solid var(--line);
+    background:var(--card);
+    border-radius:8px;
+    padding:9px 10px;
+    font-size:12.5px;
+    color:var(--ink);
+    outline:none;
+  }
+  .cat-manage-row button{
+    border:none;
+    background:var(--ink);
+    color:#fff;
+    border-radius:8px;
+    padding:9px 14px;
+    font-size:12.5px;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .ledger-cat-name-input{
+    font-family:'Do Hyeon', 'Noto Sans KR', sans-serif;
+    font-size:18px;
+    color:var(--ink);
+    border:none;
+    background:transparent;
+    outline:none;
+    border-bottom:1px dashed var(--line);
+    width:80px;
+  }
+  .ledger-cat-del{
+    border:none;
+    background:none;
+    color:var(--ink-faint);
+    font-size:13px;
+    cursor:pointer;
+    margin-left:6px;
   }
 
   /* ---------- timeline ---------- */
@@ -233,8 +584,10 @@
   }
   .stage-meta{flex:1;min-width:0;}
   .stage-name{
-    font-family:'Gowun Batang', serif;
-    font-size:17px;
+    font-family:'Do Hyeon', 'Noto Sans KR', sans-serif;
+    font-size:19px;
+    letter-spacing:0.02em;
+    line-height:1.5;
     color:var(--ink);
   }
   .stage-date{
@@ -257,6 +610,100 @@
   }
   .stage.open .chev{transform:rotate(90deg);}
 
+  .task-memo-btn{
+    border:none;
+    background:var(--paper-deep);
+    color:var(--ink-soft);
+    width:22px;height:22px;
+    border-radius:50%;
+    font-size:11px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    flex-shrink:0;
+    margin-left:auto;
+    transition:background .2s ease, color .2s ease;
+  }
+  .task-memo-btn.has-memo{
+    background:var(--red);
+    color:#fff;
+  }
+  .task-wrap.memo-open .task-memo-btn{
+    background:var(--celadon);
+    color:#fff;
+  }
+
+  .task-memo-panel{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .25s ease;
+  }
+  .task-wrap.memo-open .task-memo-panel{max-height:130px;}
+  .task-memo-panel-inner{
+    padding:0 12px 12px 40px;
+  }
+  .task-memo-panel-inner textarea{
+    width:100%;
+    min-height:56px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    resize:vertical;
+    font-family:'Noto Sans KR', sans-serif;
+    font-size:12.5px;
+    line-height:1.6;
+    color:var(--ink);
+    background:var(--card);
+    outline:none;
+    padding:8px 10px;
+  }
+  .task-memo-panel-inner textarea::placeholder{color:var(--ink-faint);}
+
+  /* 체크 시 지출 기록 제안 */
+  .expense-prompt{
+    margin:0 12px 12px 40px;
+    background:var(--paper-deep);
+    border:1px dashed var(--line);
+    border-radius:10px;
+    padding:10px 12px;
+  }
+  .expense-prompt-title{
+    font-size:11.5px;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+  }
+  .expense-prompt-row{
+    display:flex;
+    gap:6px;
+  }
+  .expense-prompt-row select,
+  .expense-prompt-row input{
+    border:none;
+    background:var(--card);
+    border-radius:8px;
+    padding:8px 9px;
+    font-size:12px;
+    color:var(--ink);
+    outline:none;
+    font-family:'Noto Sans KR', sans-serif;
+  }
+  .expense-prompt-row select{flex:0 0 auto;}
+  .expense-prompt-row input{flex:1; min-width:0; font-family:'IBM Plex Mono', monospace;}
+  .expense-prompt-actions{
+    display:flex;
+    gap:6px;
+    margin-top:8px;
+  }
+  .expense-prompt-actions button{
+    border:none;
+    border-radius:8px;
+    padding:7px 12px;
+    font-size:11.5px;
+    cursor:pointer;
+  }
+  .expense-prompt-save{background:var(--celadon); color:#fff;}
+  .expense-prompt-skip{background:transparent; color:var(--ink-faint);}
+
   .task-list{
     max-height:0;
     overflow:hidden;
@@ -264,14 +711,16 @@
     padding-left:6px;
   }
   .stage.open .task-list{max-height:1200px;}
+  .task-wrap{
+    border-bottom:1px solid var(--line);
+  }
+  .task-wrap:last-child{border-bottom:none;}
   .task{
     display:flex;
     align-items:flex-start;
     gap:10px;
     padding:11px 10px 11px 12px;
-    border-bottom:1px solid var(--line);
   }
-  .task:last-child{border-bottom:none;}
   .task input[type=checkbox]{
     appearance:none;
     -webkit-appearance:none;
@@ -332,9 +781,9 @@
   }
 
   @media (max-width:420px){
-    .title{font-size:24px;}
+    .title{font-size:26px;}
     .stamp{width:130px;height:130px;}
-    .stamp .dday-num{font-size:32px;}
+    .stamp .dday-num{font-size:30px;}
     .dates-row{gap:18px;}
   }
 </style>
@@ -342,7 +791,7 @@
 <body>
 <div class="hero">
   <div class="eyebrow">Since 2026.08.23</div>
-  <div class="title">우리의 결혼 준비</div>
+  <div class="title">정규리의 결혼 준비</div>
 
   <div class="date-set">
     <label for="weddingDateInput">본식 예정일</label>
@@ -361,16 +810,54 @@
 </div>
 
 <div class="wrap">
-  <div class="progress-card">
-    <div class="progress-top">
-      <span>전체 진행률</span>
-      <span id="progressText">0 / 57</span>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="tabs">
+    <button type="button" class="tab-btn active" data-tab="checklist">✅ 체크리스트</button>
+    <button type="button" class="tab-btn" data-tab="ledger">💰 가계부</button>
   </div>
 
-  <div class="timeline" id="timeline">
-    <div class="thread"></div>
+  <div class="tab-panel active" id="tabChecklist">
+    <div class="progress-card">
+      <div class="progress-top">
+        <span>전체 진행률</span>
+        <span id="progressText">0 / 57</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="subtabs" id="assigneeFilter">
+      <button type="button" class="subtab-btn active" data-filter="all">전체</button>
+      <button type="button" class="subtab-btn" data-filter="gyuri">정규리</button>
+      <button type="button" class="subtab-btn" data-filter="groom">예비신랑</button>
+      <button type="button" class="subtab-btn" data-filter="both">공동</button>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <div class="thread"></div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tabLedger">
+    <div class="budget-card">
+      <div class="budget-top">
+        <span>전체 예산 대비 지출</span>
+        <span id="budgetTotalText">0원 / 0원</span>
+      </div>
+      <div class="budget-track"><div class="budget-fill" id="budgetFill"></div></div>
+      <div class="budget-overflow-note" id="budgetOverflowNote">⚠ 책정한 예산을 초과했어요</div>
+    </div>
+
+    <div class="subtabs" id="ledgerViewToggle">
+      <button type="button" class="subtab-btn active" data-view="category">카테고리별</button>
+      <button type="button" class="subtab-btn" data-view="monthly">월별</button>
+    </div>
+
+    <div id="ledgerCats"></div>
+    <div id="ledgerMonthly" style="display:none;"></div>
+
+    <div class="cat-manage-row">
+      <input type="text" id="newCatInput" placeholder="새 카테고리 이름 (예: 예물)">
+      <button type="button" id="newCatBtn">+ 카테고리</button>
+    </div>
   </div>
 
   <div class="foot">
@@ -380,6 +867,17 @@
 </div>
 
 <script>
+const tabButtons = document.querySelectorAll('.tab-btn');
+const tabPanels = { checklist: document.getElementById('tabChecklist'), ledger: document.getElementById('tabLedger') };
+tabButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    Object.values(tabPanels).forEach(p => p.classList.remove('active'));
+    tabPanels[btn.dataset.tab].classList.add('active');
+  });
+});
+
 /* offsetDays = 본식 며칠 전인지. 본식 날짜가 정해지면 이 간격을 기준으로
    모든 단계 날짜가 자동으로 계산됩니다. */
 const STAGES = [
@@ -474,9 +972,20 @@ const weddingDateLabel = document.getElementById('weddingDateLabel');
 const dateHint = document.getElementById('dateHint');
 
 let checkedState = {};
+let taskMemos = {};
+let taskAssignees = {};
 let weddingDate = null;
 let totalTasks = 0;
 STAGES.forEach(s => totalTasks += s.tasks.length);
+
+const openStages = new Set([0]);     // 펼쳐진 단계(아코디언) 기억
+const openTaskMemos = new Set();     // 메모 패널이 열린 항목(taskId) 기억
+const openExpensePrompts = new Set(); // 체크 직후 지출기록 제안이 열린 항목(taskId)
+const memoSaveTimers = {};
+let currentAssigneeFilter = 'all';
+
+const ASSIGNEE_LABELS = { gyuri:'규리', groom:'신랑', both:'공동' };
+const ASSIGNEE_CYCLE = [null, 'gyuri', 'groom', 'both'];
 
 function taskId(si, ti){ return 's'+si+'t'+ti; }
 
@@ -500,6 +1009,10 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 const stateRef = db.ref('wedding/checklistState');
 const dateRef = db.ref('wedding/weddingDate');
+const memosRef = db.ref('wedding/taskMemos');
+const budgetRef = db.ref('wedding/budget');
+const assigneesRef = db.ref('wedding/taskAssignees');
+const categoriesRef = db.ref('wedding/budgetCategories');
 
 function saveState(){
   stateRef.set(checkedState).catch(err => console.error('저장 실패:', err));
@@ -508,6 +1021,300 @@ function saveState(){
 function saveWeddingDate(dateStr){
   dateRef.set(dateStr || null).catch(err => console.error('저장 실패:', err));
 }
+
+function saveMemo(id, text){
+  memosRef.child(id).set(text || null).catch(err => console.error('메모 저장 실패:', err));
+}
+
+function saveAssignee(id, assignee){
+  assigneesRef.child(id).set(assignee || null).catch(err => console.error('담당자 저장 실패:', err));
+}
+
+/* ---------- 가계부 (예산 + 지출 내역) ---------- */
+let BUDGET_CATEGORIES = [
+  {key:'house', name:'집'},
+  {key:'prep', name:'혼수'},
+  {key:'ceremony', name:'예식'}
+];
+let budgetData = {
+  house:{planned:0, expenses:{}},
+  prep:{planned:0, expenses:{}},
+  ceremony:{planned:0, expenses:{}}
+};
+const budgetSaveTimers = {};
+const ledgerCatsEl = document.getElementById('ledgerCats');
+const ledgerMonthlyEl = document.getElementById('ledgerMonthly');
+const budgetTotalText = document.getElementById('budgetTotalText');
+const budgetFill = document.getElementById('budgetFill');
+const budgetOverflowNote = document.getElementById('budgetOverflowNote');
+const newCatInput = document.getElementById('newCatInput');
+const newCatBtn = document.getElementById('newCatBtn');
+
+function formatWon(n){
+  return (n || 0).toLocaleString('ko-KR') + '원';
+}
+
+function catSpent(cat){
+  const exp = (budgetData[cat] && budgetData[cat].expenses) || {};
+  return Object.values(exp).reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+}
+
+function ensureBudgetEntry(key){
+  if(!budgetData[key]) budgetData[key] = {planned:0, expenses:{}};
+}
+
+function savePlanned(cat){
+  budgetRef.child(cat).child('planned').set(budgetData[cat].planned || 0)
+    .catch(err => console.error('예산 저장 실패:', err));
+}
+
+function addExpense(cat, item, amount, payer, note, dateStr){
+  if(!item || !amount) return;
+  budgetRef.child(cat).child('expenses').push({
+    item: item,
+    amount: Number(amount) || 0,
+    payer: payer || null,
+    note: note || null,
+    date: dateStr || new Date().toISOString().slice(0,10)
+  }).catch(err => console.error('지출 추가 실패:', err));
+}
+
+function deleteExpense(cat, expId){
+  budgetRef.child(cat).child('expenses').child(expId).remove()
+    .catch(err => console.error('지출 삭제 실패:', err));
+}
+
+function formatShortDate(dateStr){
+  if(!dateStr) return '';
+  const parts = dateStr.split('-');
+  if(parts.length !== 3) return dateStr;
+  return parts[1]+'.'+parts[2];
+}
+
+function assigneeSelectHTML(cls){
+  return '<select class="'+cls+'">'+
+    '<option value="">결제자 미지정</option>'+
+    '<option value="gyuri">정규리</option>'+
+    '<option value="groom">예비신랑</option>'+
+    '<option value="both">공동</option>'+
+  '</select>';
+}
+
+function addCategory(name){
+  name = (name || '').trim();
+  if(!name) return;
+  const key = 'cat' + Date.now();
+  categoriesRef.child(key).set(name).catch(err => console.error('카테고리 추가 실패:', err));
+}
+
+function renameCategory(key, name){
+  name = (name || '').trim();
+  if(!name) return;
+  categoriesRef.child(key).set(name).catch(err => console.error('카테고리 이름 변경 실패:', err));
+}
+
+function deleteCategory(key){
+  if(!confirm('이 카테고리와 등록된 지출 내역을 모두 삭제할까요?')) return;
+  categoriesRef.child(key).remove();
+  budgetRef.child(key).remove();
+}
+
+function renderLedger(){
+  ledgerCatsEl.innerHTML = '';
+
+  BUDGET_CATEGORIES.forEach(({key, name}) => {
+    ensureBudgetEntry(key);
+    const d = budgetData[key];
+    const spent = catSpent(key);
+    const remain = (d.planned || 0) - spent;
+
+    const catEl = document.createElement('div');
+    catEl.className = 'ledger-cat';
+
+    catEl.innerHTML =
+      '<div class="ledger-cat-head">'+
+        '<span>'+
+          '<input type="text" class="ledger-cat-name-input" data-cat="'+key+'" value="'+name+'">'+
+          (BUDGET_CATEGORIES.length > 1 ? '<button type="button" class="ledger-cat-del" data-cat="'+key+'" title="카테고리 삭제">🗑</button>' : '')+
+        '</span>'+
+        '<span class="ledger-remain'+(remain<0?' over':'')+'">'+(remain<0?'초과 ':'잔액 ')+formatWon(Math.abs(remain))+'</span>'+
+      '</div>'+
+      '<div class="ledger-planned-row">'+
+        '책정 예산'+
+        '<input type="number" inputmode="numeric" min="0" step="10000" class="planned-input" data-cat="'+key+'" value="'+(d.planned||0)+'">'+
+      '</div>'+
+      '<div class="expense-list" data-list="'+key+'"></div>'+
+      '<div class="expense-add">'+
+        '<input type="text" class="exp-item-input" placeholder="항목 (예: 웨딩홀 계약금)">'+
+        '<input type="number" inputmode="numeric" class="exp-amount-input" placeholder="금액">'+
+        '<button type="button" class="exp-add-btn">+ 추가</button>'+
+      '</div>'+
+      '<div class="expense-add-row2">'+
+        assigneeSelectHTML('exp-payer-select')+
+        '<input type="text" class="exp-note-input" placeholder="메모 (선택, 예: 카드결제/계약금)">'+
+      '</div>';
+
+    // 카테고리 이름 변경
+    const nameInput = catEl.querySelector('.ledger-cat-name-input');
+    nameInput.addEventListener('change', () => renameCategory(key, nameInput.value));
+    const delBtn = catEl.querySelector('.ledger-cat-del');
+    if(delBtn) delBtn.addEventListener('click', () => deleteCategory(key));
+
+    // 책정 예산 입력
+    const plannedInput = catEl.querySelector('.planned-input');
+    plannedInput.addEventListener('input', () => {
+      budgetData[key].planned = Number(plannedInput.value) || 0;
+      clearTimeout(budgetSaveTimers[key]);
+      budgetSaveTimers[key] = setTimeout(() => savePlanned(key), 600);
+      updateLedgerSummary();
+    });
+
+    // 지출 내역 리스트
+    const listEl = catEl.querySelector('.expense-list');
+    const expenses = Object.entries(d.expenses || {})
+      .sort((a,b) => (a[1].date||'').localeCompare(b[1].date||''));
+
+    if(expenses.length === 0){
+      listEl.innerHTML = '<div class="expense-empty">아직 등록된 지출이 없어요</div>';
+    } else {
+      expenses.forEach(([expId, exp]) => {
+        const item = document.createElement('div');
+        item.className = 'expense-item';
+        item.innerHTML =
+          '<span class="exp-payer-dot" data-assignee="'+(exp.payer||'')+'" title="'+(ASSIGNEE_LABELS[exp.payer]||'미지정')+'"></span>'+
+          '<span class="exp-date">'+formatShortDate(exp.date)+'</span>'+
+          '<span class="exp-name">'+exp.item+'</span>'+
+          '<span class="exp-amount">'+formatWon(exp.amount)+'</span>'+
+          '<button type="button" class="exp-del" title="삭제">×</button>';
+        item.querySelector('.exp-del').addEventListener('click', () => deleteExpense(key, expId));
+        listEl.appendChild(item);
+        if(exp.note){
+          const noteEl = document.createElement('div');
+          noteEl.className = 'exp-note';
+          noteEl.textContent = '↳ ' + exp.note;
+          listEl.appendChild(noteEl);
+        }
+      });
+    }
+
+    // 지출 추가
+    const itemInput = catEl.querySelector('.exp-item-input');
+    const amountInput = catEl.querySelector('.exp-amount-input');
+    const addBtn = catEl.querySelector('.exp-add-btn');
+    const payerSelect = catEl.querySelector('.exp-payer-select');
+    const noteInput = catEl.querySelector('.exp-note-input');
+    const doAdd = () => {
+      addExpense(key, itemInput.value.trim(), amountInput.value, payerSelect.value, noteInput.value.trim());
+      itemInput.value = '';
+      amountInput.value = '';
+      noteInput.value = '';
+      payerSelect.value = '';
+      itemInput.focus();
+    };
+    addBtn.addEventListener('click', doAdd);
+    amountInput.addEventListener('keydown', (e) => { if(e.key === 'Enter') doAdd(); });
+    itemInput.addEventListener('keydown', (e) => { if(e.key === 'Enter') amountInput.focus(); });
+
+    ledgerCatsEl.appendChild(catEl);
+  });
+
+  updateLedgerSummary();
+}
+
+function renderLedgerMonthly(){
+  ledgerMonthlyEl.innerHTML = '';
+
+  const allExpenses = [];
+  BUDGET_CATEGORIES.forEach(({key, name}) => {
+    ensureBudgetEntry(key);
+    Object.entries(budgetData[key].expenses || {}).forEach(([expId, exp]) => {
+      allExpenses.push(Object.assign({}, exp, {catKey:key, catName:name, expId}));
+    });
+  });
+
+  if(allExpenses.length === 0){
+    ledgerMonthlyEl.innerHTML = '<div class="expense-empty">아직 등록된 지출이 없어요</div>';
+    return;
+  }
+
+  const groups = {};
+  allExpenses.forEach(exp => {
+    const month = (exp.date || '').slice(0,7) || '날짜 미상';
+    if(!groups[month]) groups[month] = [];
+    groups[month].push(exp);
+  });
+
+  Object.keys(groups).sort().reverse().forEach(month => {
+    const items = groups[month].sort((a,b) => (b.date||'').localeCompare(a.date||''));
+    const monthTotal = items.reduce((s,e) => s + (Number(e.amount)||0), 0);
+    const monthLabel = month === '날짜 미상' ? month : month.replace('-', '년 ') + '월';
+
+    const groupEl = document.createElement('div');
+    groupEl.className = 'month-group';
+    groupEl.innerHTML =
+      '<div class="month-group-head">'+
+        '<span class="month-group-name">'+monthLabel+'</span>'+
+        '<span class="month-group-total">'+formatWon(monthTotal)+'</span>'+
+      '</div>'+
+      '<div class="expense-list"></div>';
+    const listEl = groupEl.querySelector('.expense-list');
+    items.forEach(exp => {
+      const item = document.createElement('div');
+      item.className = 'expense-item';
+      item.innerHTML =
+        '<span class="exp-payer-dot" data-assignee="'+(exp.payer||'')+'" title="'+(ASSIGNEE_LABELS[exp.payer]||'미지정')+'"></span>'+
+        '<span class="exp-date">'+formatShortDate(exp.date)+'</span>'+
+        '<span class="exp-name"><span class="month-exp-cat">'+exp.catName+'</span>'+exp.item+'</span>'+
+        '<span class="exp-amount">'+formatWon(exp.amount)+'</span>'+
+        '<button type="button" class="exp-del" title="삭제">×</button>';
+      item.querySelector('.exp-del').addEventListener('click', () => deleteExpense(exp.catKey, exp.expId));
+      listEl.appendChild(item);
+      if(exp.note){
+        const noteEl = document.createElement('div');
+        noteEl.className = 'exp-note';
+        noteEl.textContent = '↳ ' + exp.note;
+        listEl.appendChild(noteEl);
+      }
+    });
+    ledgerMonthlyEl.appendChild(groupEl);
+  });
+}
+
+function updateLedgerSummary(){
+  let totalPlanned = 0, totalSpent = 0;
+  BUDGET_CATEGORIES.forEach(({key}) => {
+    ensureBudgetEntry(key);
+    totalPlanned += (budgetData[key] && budgetData[key].planned) || 0;
+    totalSpent += catSpent(key);
+  });
+  budgetTotalText.textContent = formatWon(totalSpent) + ' / ' + formatWon(totalPlanned);
+  const pct = totalPlanned > 0 ? Math.min(100, Math.round((totalSpent/totalPlanned)*100)) : 0;
+  budgetFill.style.width = pct + '%';
+  const over = totalPlanned > 0 && totalSpent > totalPlanned;
+  budgetFill.classList.toggle('over', over);
+  budgetOverflowNote.classList.toggle('show', over);
+}
+
+newCatBtn.addEventListener('click', () => {
+  addCategory(newCatInput.value);
+  newCatInput.value = '';
+});
+newCatInput.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ addCategory(newCatInput.value); newCatInput.value=''; } });
+
+document.querySelectorAll('#ledgerViewToggle .subtab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#ledgerViewToggle .subtab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if(btn.dataset.view === 'monthly'){
+      ledgerCatsEl.style.display = 'none';
+      ledgerMonthlyEl.style.display = 'block';
+      renderLedgerMonthly();
+    } else {
+      ledgerCatsEl.style.display = 'block';
+      ledgerMonthlyEl.style.display = 'none';
+    }
+  });
+});
 
 function formatDate(d){
   const months = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
@@ -543,7 +1350,7 @@ function renderTimeline(){
     const isPartial = doneCount > 0 && !isDone;
 
     const stageEl = document.createElement('div');
-    stageEl.className = 'stage';
+    stageEl.className = 'stage' + (openStages.has(si) ? ' open' : '');
 
     const dot = document.createElement('div');
     dot.className = 'stage-dot' + (isDone ? ' done' : isPartial ? ' partial' : '');
@@ -563,6 +1370,7 @@ function renderTimeline(){
       '<span class="stage-count">'+doneCount+'/'+stage.tasks.length+'</span>'+
       '<span class="chev">▸</span>';
     head.addEventListener('click', () => {
+      if(openStages.has(si)) openStages.delete(si); else openStages.add(si);
       stageEl.classList.toggle('open');
     });
     stageEl.appendChild(head);
@@ -579,24 +1387,143 @@ function renderTimeline(){
 
     stage.tasks.forEach((taskText, ti) => {
       const id = taskId(si, ti);
+      const hasMemo = !!(taskMemos[id] && taskMemos[id].trim());
+      const assignee = taskAssignees[id] || null;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'task-wrap' + (openTaskMemos.has(id) ? ' memo-open' : '');
+
       const row = document.createElement('div');
       row.className = 'task' + (checkedState[id] ? ' checked' : '');
       row.innerHTML =
         '<input type="checkbox" id="'+id+'" '+(checkedState[id] ? 'checked' : '')+'>'+
-        '<label for="'+id+'">'+taskText+'</label>';
+        '<label for="'+id+'">'+taskText+'</label>'+
+        '<button type="button" class="assignee-btn" data-id="'+id+'" data-assignee="'+(assignee||'')+'">'+(assignee?ASSIGNEE_LABELS[assignee]:'담당')+'</button>'+
+        '<button type="button" class="task-memo-btn'+(hasMemo?' has-memo':'')+'" title="메모">✎</button>';
+
       const cb = row.querySelector('input');
       cb.addEventListener('change', () => {
+        const justChecked = !checkedState[id] && cb.checked;
         checkedState[id] = cb.checked;
         row.classList.toggle('checked', cb.checked);
         saveState();
+        if(justChecked){
+          openExpensePrompts.add(id);
+          wrap.classList.add('prompt-open');
+          showExpensePrompt();
+        } else if(!cb.checked){
+          openExpensePrompts.delete(id);
+          const p = wrap.querySelector('.expense-prompt');
+          if(p) p.remove();
+        }
       });
-      list.appendChild(row);
+
+      row.querySelector('.assignee-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const cur = taskAssignees[id] || null;
+        const idx = ASSIGNEE_CYCLE.indexOf(cur);
+        const next = ASSIGNEE_CYCLE[(idx + 1) % ASSIGNEE_CYCLE.length];
+        taskAssignees[id] = next;
+        const btn = row.querySelector('.assignee-btn');
+        btn.dataset.assignee = next || '';
+        btn.textContent = next ? ASSIGNEE_LABELS[next] : '담당';
+        saveAssignee(id, next);
+        applyAssigneeFilter();
+      });
+
+      row.querySelector('.task-memo-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if(openTaskMemos.has(id)) openTaskMemos.delete(id); else openTaskMemos.add(id);
+        wrap.classList.toggle('memo-open');
+        if(openTaskMemos.has(id)){
+          const ta = wrap.querySelector('.memo-textarea');
+          if(ta) ta.focus();
+        }
+      });
+      wrap.appendChild(row);
+
+      const memoPanel = document.createElement('div');
+      memoPanel.className = 'task-memo-panel';
+      memoPanel.innerHTML =
+        '<div class="task-memo-panel-inner">'+
+          '<textarea class="memo-textarea" data-id="'+id+'" placeholder="업체명, 견적, 링크 등을 메모해보세요">'+(taskMemos[id] || '')+'</textarea>'+
+        '</div>';
+      const memoTextarea = memoPanel.querySelector('.memo-textarea');
+      memoTextarea.addEventListener('input', () => {
+        taskMemos[id] = memoTextarea.value;
+        row.querySelector('.task-memo-btn').classList.toggle('has-memo', !!memoTextarea.value.trim());
+        clearTimeout(memoSaveTimers[id]);
+        memoSaveTimers[id] = setTimeout(() => saveMemo(id, memoTextarea.value), 600);
+      });
+      wrap.appendChild(memoPanel);
+
+      if(openExpensePrompts.has(id)){
+        wrap.appendChild(buildExpensePrompt(id, taskText));
+      }
+
+      list.appendChild(wrap);
     });
 
     stageEl.appendChild(list);
     timelineEl.appendChild(stageEl);
   });
+  applyAssigneeFilter();
 }
+
+function buildExpensePrompt(id, taskText){
+  const prompt = document.createElement('div');
+  prompt.className = 'expense-prompt';
+  const catOptions = BUDGET_CATEGORIES.map(c => '<option value="'+c.key+'">'+c.name+'</option>').join('');
+  prompt.innerHTML =
+    '<div class="expense-prompt-title">✓ 방금 체크한 항목, 가계부에 지출로 기록할까요?</div>'+
+    '<div class="expense-prompt-row">'+
+      '<select class="prompt-cat">'+catOptions+'</select>'+
+      '<input type="number" inputmode="numeric" class="prompt-amount" placeholder="금액">'+
+    '</div>'+
+    '<div class="expense-prompt-actions">'+
+      '<button type="button" class="expense-prompt-save">가계부에 기록</button>'+
+      '<button type="button" class="expense-prompt-skip">건너뛰기</button>'+
+    '</div>';
+
+  const closePrompt = () => {
+    openExpensePrompts.delete(id);
+    prompt.remove();
+  };
+  prompt.querySelector('.expense-prompt-save').addEventListener('click', () => {
+    const cat = prompt.querySelector('.prompt-cat').value;
+    const amount = prompt.querySelector('.prompt-amount').value;
+    if(!amount){ prompt.querySelector('.prompt-amount').focus(); return; }
+    addExpense(cat, taskText, amount, taskAssignees[id] || null, null);
+    closePrompt();
+  });
+  prompt.querySelector('.expense-prompt-skip').addEventListener('click', closePrompt);
+
+  return prompt;
+}
+
+function showExpensePrompt(){
+  // renderTimeline이 openExpensePrompts를 반영하도록 재렌더링 트리거
+  timelineEl.querySelectorAll('.stage').forEach(n => n.remove());
+  renderTimeline();
+}
+
+function applyAssigneeFilter(){
+  document.querySelectorAll('.task-wrap').forEach(wrap => {
+    const btn = wrap.querySelector('.assignee-btn');
+    const a = btn ? (btn.dataset.assignee || null) : null;
+    const show = currentAssigneeFilter === 'all' || a === currentAssigneeFilter;
+    wrap.style.display = show ? '' : 'none';
+  });
+}
+
+document.querySelectorAll('#assigneeFilter .subtab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#assigneeFilter .subtab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentAssigneeFilter = btn.dataset.filter;
+    applyAssigneeFilter();
+  });
+});
 
 function renderProgress(){
   const doneTotal = Object.values(checkedState).filter(Boolean).length;
@@ -623,6 +1550,61 @@ dateRef.on('value', snapshot => {
   if(weddingDate) weddingDateInput.value = weddingDate;
   dateHint.style.display = weddingDate ? 'none' : 'block';
   renderDday();
+});
+
+memosRef.on('value', snapshot => {
+  taskMemos = snapshot.val() || {};
+  document.querySelectorAll('.memo-textarea').forEach(ta => {
+    const id = ta.dataset.id;
+    if(document.activeElement !== ta){
+      ta.value = taskMemos[id] || '';
+    }
+  });
+  document.querySelectorAll('.task-memo-btn').forEach(btn => {
+    const id = btn.closest('.task-wrap').querySelector('.memo-textarea').dataset.id;
+    btn.classList.toggle('has-memo', !!(taskMemos[id] && taskMemos[id].trim()));
+  });
+});
+
+assigneesRef.on('value', snapshot => {
+  taskAssignees = snapshot.val() || {};
+  document.querySelectorAll('.assignee-btn').forEach(btn => {
+    const id = btn.dataset.id;
+    const a = taskAssignees[id] || null;
+    btn.dataset.assignee = a || '';
+    btn.textContent = a ? ASSIGNEE_LABELS[a] : '담당';
+  });
+  applyAssigneeFilter();
+});
+
+let categoriesLoaded = false;
+categoriesRef.on('value', snapshot => {
+  const val = snapshot.val();
+  if(!val){
+    if(!categoriesLoaded){
+      // 최초 실행: 기본 3개 카테고리를 DB에 심어둠
+      const defaults = {};
+      BUDGET_CATEGORIES.forEach(c => defaults[c.key] = c.name);
+      categoriesRef.set(defaults);
+    }
+    categoriesLoaded = true;
+    return;
+  }
+  categoriesLoaded = true;
+  BUDGET_CATEGORIES = Object.entries(val).map(([key, name]) => ({key, name}));
+  BUDGET_CATEGORIES.forEach(({key}) => ensureBudgetEntry(key));
+  renderLedger();
+});
+
+budgetRef.on('value', snapshot => {
+  const val = snapshot.val() || {};
+  BUDGET_CATEGORIES.forEach(({key}) => {
+    budgetData[key] = {
+      planned: (val[key] && val[key].planned) || 0,
+      expenses: (val[key] && val[key].expenses) || {}
+    };
+  });
+  renderLedger();
 });
 
 setInterval(renderDday, 60 * 1000);
