@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>정규리의 결혼 준비</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,7 @@
     --gold:#E0A8C0;
   }
   *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
+  html,body{margin:0;padding:0; touch-action:manipulation;}
   body{
     background:var(--paper);
     background-image:
@@ -826,8 +826,8 @@
 
     <div class="subtabs" id="assigneeFilter">
       <button type="button" class="subtab-btn active" data-filter="all">전체</button>
-      <button type="button" class="subtab-btn" data-filter="gyuri">정규리</button>
-      <button type="button" class="subtab-btn" data-filter="groom">예비신랑</button>
+      <button type="button" class="subtab-btn" data-filter="gyuri">규리</button>
+      <button type="button" class="subtab-btn" data-filter="groom">정규</button>
       <button type="button" class="subtab-btn" data-filter="both">공동</button>
     </div>
 
@@ -984,8 +984,9 @@ const openExpensePrompts = new Set(); // 체크 직후 지출기록 제안이 �
 const memoSaveTimers = {};
 let currentAssigneeFilter = 'all';
 
-const ASSIGNEE_LABELS = { gyuri:'규리', groom:'신랑', both:'공동' };
-const ASSIGNEE_CYCLE = [null, 'gyuri', 'groom', 'both'];
+const ASSIGNEE_LABELS = { gyuri:'규리', groom:'정규', both:'공동' };
+const ASSIGNEE_CYCLE = ['both', 'gyuri', 'groom'];
+const DEFAULT_ASSIGNEE = 'both';
 
 function taskId(si, ti){ return 's'+si+'t'+ti; }
 
@@ -1094,8 +1095,8 @@ function formatShortDate(dateStr){
 function assigneeSelectHTML(cls){
   return '<select class="'+cls+'">'+
     '<option value="">결제자 미지정</option>'+
-    '<option value="gyuri">정규리</option>'+
-    '<option value="groom">예비신랑</option>'+
+    '<option value="gyuri">규리</option>'+
+    '<option value="groom">정규</option>'+
     '<option value="both">공동</option>'+
   '</select>';
 }
@@ -1388,7 +1389,7 @@ function renderTimeline(){
     stage.tasks.forEach((taskText, ti) => {
       const id = taskId(si, ti);
       const hasMemo = !!(taskMemos[id] && taskMemos[id].trim());
-      const assignee = taskAssignees[id] || null;
+      const assignee = taskAssignees[id] || DEFAULT_ASSIGNEE;
 
       const wrap = document.createElement('div');
       wrap.className = 'task-wrap' + (openTaskMemos.has(id) ? ' memo-open' : '');
@@ -1398,7 +1399,7 @@ function renderTimeline(){
       row.innerHTML =
         '<input type="checkbox" id="'+id+'" '+(checkedState[id] ? 'checked' : '')+'>'+
         '<label for="'+id+'">'+taskText+'</label>'+
-        '<button type="button" class="assignee-btn" data-id="'+id+'" data-assignee="'+(assignee||'')+'">'+(assignee?ASSIGNEE_LABELS[assignee]:'담당')+'</button>'+
+        '<button type="button" class="assignee-btn" data-id="'+id+'" data-assignee="'+assignee+'">'+ASSIGNEE_LABELS[assignee]+'</button>'+
         '<button type="button" class="task-memo-btn'+(hasMemo?' has-memo':'')+'" title="메모">✎</button>';
 
       const cb = row.querySelector('input');
@@ -1420,13 +1421,13 @@ function renderTimeline(){
 
       row.querySelector('.assignee-btn').addEventListener('click', (e) => {
         e.stopPropagation();
-        const cur = taskAssignees[id] || null;
+        const cur = taskAssignees[id] || DEFAULT_ASSIGNEE;
         const idx = ASSIGNEE_CYCLE.indexOf(cur);
         const next = ASSIGNEE_CYCLE[(idx + 1) % ASSIGNEE_CYCLE.length];
         taskAssignees[id] = next;
         const btn = row.querySelector('.assignee-btn');
-        btn.dataset.assignee = next || '';
-        btn.textContent = next ? ASSIGNEE_LABELS[next] : '담당';
+        btn.dataset.assignee = next;
+        btn.textContent = ASSIGNEE_LABELS[next];
         saveAssignee(id, next);
         applyAssigneeFilter();
       });
@@ -1570,9 +1571,9 @@ assigneesRef.on('value', snapshot => {
   taskAssignees = snapshot.val() || {};
   document.querySelectorAll('.assignee-btn').forEach(btn => {
     const id = btn.dataset.id;
-    const a = taskAssignees[id] || null;
-    btn.dataset.assignee = a || '';
-    btn.textContent = a ? ASSIGNEE_LABELS[a] : '담당';
+    const a = taskAssignees[id] || DEFAULT_ASSIGNEE;
+    btn.dataset.assignee = a;
+    btn.textContent = ASSIGNEE_LABELS[a];
   });
   applyAssigneeFilter();
 });
